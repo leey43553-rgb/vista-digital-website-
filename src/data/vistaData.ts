@@ -61,9 +61,9 @@ export const SITE_BRAND = {
   tagline: 'Affichez autrement',
   positioning: "Votre marque sur les plus grands écrans LED d'Algérie.",
   email: 'contact@vistadigital.pub',
-  whatsappNumber: '213550000000', // Numéro WhatsApp à personnaliser (sans +)
+  whatsappNumber: '213554762908', // WhatsApp 0554 76 29 08 (format international, sans +)
   whatsappPrefill:
-    "Bonjour VISTA DIGITAL, je souhaite obtenir des informations sur vos écrans LED.",
+    "Bonjour Vista Digital, je souhaite des informations sur vos écrans LED.",
 };
 
 export const HERO_MEDIA = {

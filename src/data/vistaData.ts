@@ -1,7 +1,5 @@
 /**
  * VISTA DIGITAL — Données centralisées et faciles à modifier.
- * Modifiez librement les chiffres clés, les écrans LED, les réalisations
- * et les coordonnées des sièges ci-dessous.
  */
 
 export interface KeyMetric {
@@ -23,14 +21,8 @@ export interface LedAdvantage {
 
 export interface LedScreen {
   id: string;
-  name: string;
-  city: 'Alger' | 'Oran' | 'Constantine' | 'Sétif';
-  location: string;
-  dimensions: string;
-  surface: string;
-  format: string;
-  pitch: string;
-  dailyTraffic: string;
+  title: string;
+  tag: string;
   image: string;
   imageAlt: string;
 }
@@ -44,10 +36,7 @@ export interface ProcessStep {
 export interface CampaignRealisation {
   id: string;
   brand: string;
-  sector: string;
-  location: string;
-  format: string;
-  impact: string;
+  tag: string;
   image: string;
   imageAlt: string;
 }
@@ -65,29 +54,30 @@ export interface OfficeLocation {
 
 export const SITE_BRAND = {
   name: 'VISTA DIGITAL',
+  subtitle: 'Affichage digital LED',
+  logo: '/assets/aistudio/logo-512_dec66deb.png',
   domain: 'vistadigital.pub',
+  catalogueUrl: 'https://dispo.gravurepub.com/vista-digital',
   tagline: 'Affichez autrement',
   positioning: "Votre marque sur les plus grands écrans LED d'Algérie.",
   email: 'contact@vistadigital.pub',
   whatsappNumber: '213550000000', // Numéro WhatsApp à personnaliser (sans +)
   whatsappPrefill:
-    "Bonjour VISTA DIGITAL, je souhaite obtenir un devis pour une campagne d'affichage digital LED.",
+    "Bonjour VISTA DIGITAL, je souhaite obtenir des informations sur vos écrans LED.",
 };
 
 export const HERO_MEDIA = {
-  image: '/src/assets/images/hero_led_billboard_1796247222699.jpg',
+  image: '/assets/aistudio/38d92649-5f18-465b-b095-61c8b309d314_9e09cf0f.jpg',
   imageAlt:
-    "Grand écran LED publicitaire incurvé VISTA DIGITAL illuminé au crépuscule sur un grand boulevard d'Alger",
+    'Écran LED publicitaire VISTA DIGITAL illuminé au coucher du soleil',
 };
 
 export const HERO_TICKER_ITEMS: string[] = [
-  'Alger Centre · Audin & Didouche Mourad',
-  'Safex · Pins Maritimes',
-  'Bouzareah · Rocade Nord',
-  'Oran · Front de Mer',
-  'Constantine · Ali Mendjeli',
-  'Sétif · Park Mall',
+  'Affichage digital LED haute luminosité',
   'Diffusion continue 24h/24',
+  'Contenus vidéo & motion design',
+  'Rotation dynamique multi-annonceurs',
+  'Disponibilités en temps réel',
   'Haute luminosité 7 500 nits',
 ];
 
@@ -157,7 +147,7 @@ export const LED_ADVANTAGES: LedAdvantage[] = [
     number: '05',
     title: 'Campagnes géo-ciblées par zone',
     description:
-      'Ciblez précisément un quartier d’affaires, une zone commerciale, un axe autoroutier ou un événement comme la SAFEX selon l’heure.',
+      'Ciblez précisément un quartier d’affaires, une zone commerciale, un axe autoroutier ou un événement selon le créneau horaire.',
     highlight: 'Pilotage par wilaya et créneau horaire',
   },
   {
@@ -172,82 +162,32 @@ export const LED_ADVANTAGES: LedAdvantage[] = [
 
 export const NOS_ECRANS: LedScreen[] = [
   {
-    id: 'safex-maritime',
-    name: 'Façade Panoramique SAFEX',
-    city: 'Alger',
-    location: 'Pins Maritimes · Palais des Expositions',
-    dimensions: '18m × 5m',
-    surface: '90 m²',
-    format: 'Panoramique 16:5',
-    pitch: 'Pitch P6 · 7 500 nits',
-    dailyTraffic: '~320 000 passages / jour',
-    image: '/src/assets/images/screen_safex_maritime_1796247222833.jpg',
-    imageAlt: 'Écran LED panoramique façade SAFEX Pins Maritimes Alger',
+    id: 'ecran-panoramique-70',
+    title: 'Grand Écran Panoramique',
+    tag: 'Écran LED 70 m²',
+    image: '/assets/aistudio/38d92649-5f18-465b-b095-61c8b309d314_9e09cf0f.jpg',
+    imageAlt: 'Grand écran LED panoramique illuminé au coucher du soleil',
   },
   {
-    id: 'alger-centre',
-    name: 'Carrefour Alger Centre',
-    city: 'Alger',
-    location: 'Boulevard Mohamed V · Grande Poste',
-    dimensions: '12m × 6m',
-    surface: '72 m²',
-    format: 'Façade Incurvée 2:1',
-    pitch: 'Pitch P5 · 7 000 nits',
-    dailyTraffic: '~290 000 passages / jour',
-    image: '/src/assets/images/screen_alger_centre_1796247222482.jpg',
-    imageAlt: 'Grand écran LED incurvé au carrefour Alger Centre au crépuscule',
+    id: 'ecran-autoroutier-80',
+    title: 'Panneau Grand Format Express',
+    tag: 'Écran LED 80 m²',
+    image: '/assets/aistudio/dbd01482-97f7-4e33-901c-a14163b1f2ba_5c1afe48.jpg',
+    imageAlt: 'Écran LED grand format au-dessus d’une voie rapide',
   },
   {
-    id: 'bouzareah-rocade',
-    name: 'Portique Rocade Bouzareah',
-    city: 'Alger',
-    location: 'Échangeur Bouzareah · Accès Ouest',
-    dimensions: '14m × 4m',
-    surface: '56 m²',
-    format: 'Paysage 16:9',
-    pitch: 'Pitch P8 · 8 000 nits',
-    dailyTraffic: '~260 000 passages / jour',
-    image: '/src/assets/images/hero_led_billboard_1796247222699.jpg',
-    imageAlt: 'Portique LED grand format sur l’axe Bouzareah Alger',
+    id: 'ecran-nocturne-48',
+    title: 'Écran LED Haute Luminosité',
+    tag: 'Écran LED 48 m²',
+    image: '/assets/aistudio/fbb787c2-cc9f-49a6-98fa-6a6413e364bb_636ee3b5.jpg',
+    imageAlt: 'Écran LED lumineux de nuit en milieu urbain',
   },
   {
-    id: 'oran-front-mer',
-    name: 'Totem Front de Mer Oran',
-    city: 'Oran',
-    location: 'Boulevard de l’ALN · Corniche Oranaise',
-    dimensions: '3m × 7m',
-    surface: '21 m² Double Face',
-    format: 'Totem Vertical 9:16',
-    pitch: 'Pitch P4 · 6 800 nits',
-    dailyTraffic: '~185 000 passages / jour',
-    image: '/src/assets/images/screen_oran_boulevard_1796247223596.jpg',
-    imageAlt: 'Totem digital LED double face sur le Front de Mer d’Oran',
-  },
-  {
-    id: 'constantine-mendjeli',
-    name: 'Axe Express Ali Mendjeli',
-    city: 'Constantine',
-    location: 'Entrée Nouvelle Ville · Rond-Point Zénith',
-    dimensions: '10m × 5m',
-    surface: '50 m²',
-    format: 'Paysage 2:1',
-    pitch: 'Pitch P6 · 7 500 nits',
-    dailyTraffic: '~170 000 passages / jour',
-    image: '/src/assets/images/campaign_auto_led_1796247224244.jpg',
-    imageAlt: 'Panneau digital LED sur l’axe express Ali Mendjeli à Constantine',
-  },
-  {
-    id: 'setif-park-mall',
-    name: 'Angle Urbain Park Mall',
-    city: 'Sétif',
-    location: 'Avenue de l’ALN · Centre Commercial',
-    dimensions: '12m × 5m',
-    surface: '60 m²',
-    format: 'Façade Angle 3D',
-    pitch: 'Pitch P5 · 7 200 nits',
-    dailyTraffic: '~210 000 passages / jour',
-    image: '/src/assets/images/campaign_retail_led_1796247224634.jpg',
-    imageAlt: 'Écran LED d’angle haute définition au centre de Sétif',
+    id: 'ecran-penetrante-75',
+    title: 'Portique LED Grand Axe',
+    tag: 'Écran LED 75 m²',
+    image: '/assets/aistudio/216d8a95-f8dc-4b0b-b9e4-e4d78e80089c_thumb_6c79e0c4.jpg',
+    imageAlt: 'Grand écran publicitaire illuminé au crépuscule sur axe majeur',
   },
 ];
 
@@ -256,7 +196,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Choisissez vos emplacements',
     description:
-      'Sélectionnez avec nos conseillers les écrans LED, les wilayas et la durée de diffusion alignés sur vos objectifs d’audience.',
+      'Consultez nos disponibilités en ligne et sélectionnez les faces LED et la durée de diffusion alignées sur vos objectifs.',
   },
   {
     step: '02',
@@ -273,56 +213,44 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ];
 
 export const PARTNER_BRANDS: { name: string; sector: string }[] = [
+  { name: 'OOREDOO DZ', sector: 'Télécoms' },
+  { name: 'HENKEL / ISIS', sector: 'Grande Consommation' },
+  { name: 'MOLFIX', sector: 'Hygiène & Soin' },
   { name: 'MOBILIS PRO', sector: 'Télécoms' },
   { name: 'CEVITAL GROUP', sector: 'Agroalimentaire' },
-  { name: 'CONDOR', sector: 'Électronique' },
   { name: 'YASSIR', sector: 'Mobilité & Tech' },
-  { name: 'OOREDOO DZ', sector: 'Télécoms' },
-  { name: 'BNA BANQUE', sector: 'Finance' },
-  { name: 'HASNAOUI', sector: 'Industrie' },
+  { name: 'CONDOR', sector: 'Électronique' },
   { name: 'DJEZZY BUSINESS', sector: 'Télécoms' },
 ];
 
 export const REALISATIONS: CampaignRealisation[] = [
   {
-    id: 'auto-launch',
-    brand: 'Lancement Automobile Premium',
-    sector: 'Automobile',
-    location: 'Alger · Rocade & Bab Ezzouar',
-    format: 'Spot vidéo 15s · 4K LED',
-    impact: '4,2M impressions sur 14 jours',
-    image: '/src/assets/images/campaign_auto_led_1796247224244.jpg',
-    imageAlt: 'Campagne automobile diffusée de nuit sur grand écran LED routier',
+    id: 'isis-gold',
+    brand: 'Henkel · ISIS Gold 5en1',
+    tag: 'Écran LED 70 m²',
+    image: '/assets/aistudio/38d92649-5f18-465b-b095-61c8b309d314_9e09cf0f.jpg',
+    imageAlt: 'Campagne ISIS Gold 5en1 diffusée sur panneau LED',
   },
   {
-    id: 'tech-corner',
-    brand: 'Campagne Tech & Retail',
-    sector: 'Électronique Grand Public',
-    location: 'Alger Centre & Sétif',
-    format: 'Façade Angle · Motion Design',
-    impact: '1 440 passages quotidiens / écran',
-    image: '/src/assets/images/campaign_retail_led_1796247224634.jpg',
-    imageAlt: 'Campagne retail animée sur façade LED d’angle en centre-ville',
+    id: 'ooredoo-gaming',
+    brand: 'Ooredoo Algérie · Gaming',
+    tag: 'Écran LED 80 m²',
+    image: '/assets/aistudio/dbd01482-97f7-4e33-901c-a14163b1f2ba_5c1afe48.jpg',
+    imageAlt: 'Campagne Ooredoo Gaming affichée sur grand format',
   },
   {
-    id: 'safex-expo',
-    brand: 'Salon International & Corporate',
-    sector: 'Événementiel B2B',
-    location: 'Alger · SAFEX Pins Maritimes',
-    format: 'Panoramique 90 m²',
-    impact: 'Couverture 100 % des flux visiteurs',
-    image: '/src/assets/images/screen_safex_maritime_1796247222833.jpg',
-    imageAlt: 'Diffusion événementielle sur écran panoramique LED à la SAFEX',
+    id: 'molfix-night',
+    brand: 'Molfix Algérie',
+    tag: 'Écran LED 48 m²',
+    image: '/assets/aistudio/fbb787c2-cc9f-49a6-98fa-6a6413e364bb_636ee3b5.jpg',
+    imageAlt: 'Campagne Molfix diffusée de nuit sur écran LED',
   },
   {
-    id: 'med-tourism',
-    brand: 'Campagne Littoral & Services',
-    sector: 'Tourisme & Immobilier',
-    location: 'Oran · Front de Mer',
-    format: 'Totem Digital Double Face',
-    impact: '+65 % de mémorisation spontanée',
-    image: '/src/assets/images/screen_oran_boulevard_1796247223596.jpg',
-    imageAlt: 'Campagne diffusée sur totem digital LED le long du front de mer',
+    id: 'ooredoo-tombola',
+    brand: 'Ooredoo · Opération 20 Voitures',
+    tag: 'Écran LED 75 m²',
+    image: '/assets/aistudio/216d8a95-f8dc-4b0b-b9e4-e4d78e80089c_thumb_6c79e0c4.jpg',
+    imageAlt: 'Campagne Ooredoo 20 voitures sur grand écran publicitaire',
   },
 ];
 
@@ -353,12 +281,4 @@ export const OFFICES: OfficeLocation[] = [
     coordinatesLabel: '36.7367° N, 3.1497° E',
     mapPosition: { x: 74, y: 58 },
   },
-];
-
-export const CAMPAIGN_TYPES: string[] = [
-  'Campagne Réseau National (Multi-villes)',
-  'Réseau Grand Alger (Écrans stratégiques)',
-  'Emplacement dédié / Écran spécifique',
-  'Campagne Événementielle SAFEX',
-  'Création / Adaptation Motion Design LED',
 ];

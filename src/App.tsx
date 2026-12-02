@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { CatalogueCtaSection } from './components/CatalogueCtaSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -9,11 +9,8 @@ import { ProcessSection } from './components/ProcessSection';
 import { ScreensSection } from './components/ScreensSection';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { WhyLedSection } from './components/WhyLedSection';
-import type { LedScreen } from './data/vistaData';
 
 export default function App() {
-  const [selectedScreen, setSelectedScreen] = useState<LedScreen | null>(null);
-
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
     if (el) {
@@ -21,29 +18,19 @@ export default function App() {
     }
   };
 
-  const handleSelectScreen = (screen: LedScreen) => {
-    setSelectedScreen(screen);
-    scrollToSection('contact');
-  };
-
   return (
     <div className="min-h-screen bg-[#0B0B12] text-[#F8FAFC]">
-      <Navbar onQuoteClick={() => scrollToSection('contact')} />
+      <Navbar />
 
       <main>
-        <Hero
-          onQuoteClick={() => scrollToSection('contact')}
-          onExploreScreensClick={() => scrollToSection('ecrans')}
-        />
+        <Hero onExploreScreensClick={() => scrollToSection('ecrans')} />
         <MetricsBar />
         <WhyLedSection />
-        <ScreensSection onSelectScreen={handleSelectScreen} />
+        <ScreensSection />
         <ProcessSection />
         <PortfolioSection />
-        <ContactSection
-          selectedScreen={selectedScreen}
-          onClearSelectedScreen={() => setSelectedScreen(null)}
-        />
+        <CatalogueCtaSection />
+        <ContactSection />
       </main>
 
       <Footer />

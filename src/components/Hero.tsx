@@ -1,13 +1,12 @@
 import { motion } from 'motion/react';
-import { ArrowRight, MonitorPlay } from 'lucide-react';
+import { ExternalLink, MonitorPlay } from 'lucide-react';
 import { HERO_MEDIA, HERO_TICKER_ITEMS, SITE_BRAND } from '../data/vistaData';
 
 interface HeroProps {
-  onQuoteClick: () => void;
   onExploreScreensClick: () => void;
 }
 
-export function Hero({ onQuoteClick, onExploreScreensClick }: HeroProps) {
+export function Hero({ onExploreScreensClick }: HeroProps) {
   return (
     <section
       id="accueil"
@@ -53,6 +52,10 @@ export function Hero({ onQuoteClick, onExploreScreensClick }: HeroProps) {
             <span className="mx-2 text-[#E6007E]" aria-hidden="true">
               ·
             </span>
+            <span>{SITE_BRAND.subtitle}</span>
+            <span className="mx-2 text-[#E6007E]" aria-hidden="true">
+              ·
+            </span>
             <span className="text-white">{SITE_BRAND.tagline}</span>
           </p>
 
@@ -74,14 +77,15 @@ export function Hero({ onQuoteClick, onExploreScreensClick }: HeroProps) {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={onQuoteClick}
-              className="vista-gradient inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl px-6 py-3 text-base font-semibold text-white shadow-[0_10px_35px_rgba(230,0,126,0.35)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0"
+            <a
+              href={SITE_BRAND.catalogueUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="vista-gradient inline-flex min-h-[48px] items-center gap-2.5 rounded-xl px-6 py-3 text-base font-semibold text-white shadow-[0_10px_35px_rgba(230,0,126,0.35)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0"
             >
-              <span>Demander un devis</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+              <span>Voir nos panneaux &amp; disponibilités</span>
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
 
             <button
               type="button"
@@ -105,10 +109,7 @@ export function Hero({ onQuoteClick, onExploreScreensClick }: HeroProps) {
                 className="flex items-center gap-8 whitespace-nowrap font-mono text-xs font-medium tracking-wider text-slate-300 sm:text-sm"
               >
                 <span>{item}</span>
-                <span
-                  aria-hidden="true"
-                  className="text-[#E6007E]"
-                >
+                <span aria-hidden="true" className="text-[#E6007E]">
                   /
                 </span>
               </div>

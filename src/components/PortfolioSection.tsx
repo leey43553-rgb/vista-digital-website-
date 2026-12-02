@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Expand, MapPin, X } from 'lucide-react';
+import { Expand, X } from 'lucide-react';
 import {
   PARTNER_BRANDS,
   REALISATIONS,
@@ -63,7 +63,7 @@ export function PortfolioSection() {
           </div>
         </div>
 
-        {/* Campaign Photo Gallery */}
+        {/* Clean Campaign Photo Gallery with Hover Zoom & Lightbox */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {REALISATIONS.map((item, idx) => (
             <motion.button
@@ -78,6 +78,7 @@ export function PortfolioSection() {
                 delay: idx * 0.05,
                 ease: [0.16, 1, 0.3, 1],
               }}
+              aria-label={`Agrandir la réalisation : ${item.brand}`}
               className="vista-glass group relative cursor-pointer overflow-hidden rounded-2xl text-left transition-colors duration-200 hover:border-[#E6007E]/50"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#161624]">
@@ -89,7 +90,7 @@ export function PortfolioSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B12]/95 via-[#0B0B12]/40 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B12]/90 via-[#0B0B12]/25 to-transparent"
                 />
 
                 <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-[#0B0B12]/70 text-white opacity-85 backdrop-blur-md transition-opacity group-hover:opacity-100">
@@ -97,31 +98,12 @@ export function PortfolioSection() {
                 </div>
 
                 <div className="absolute inset-x-0 bottom-0 p-6">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300">
-                    <span>{item.sector}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin
-                        className="h-3 w-3 text-[#FF47A3]"
-                        aria-hidden="true"
-                      />
-                      {item.location}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                  <span className="font-mono text-xs font-medium text-[#FF47A3] tabular-nums">
+                    {item.tag}
+                  </span>
+                  <h3 className="font-display mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">
                     {item.brand}
                   </h3>
-
-                  <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                    <span className="font-mono">{item.format}</span>
-                    <span aria-hidden="true" className="text-[#E6007E]">
-                      ·
-                    </span>
-                    <span className="font-medium text-white">
-                      {item.impact}
-                    </span>
-                  </div>
                 </div>
               </div>
             </motion.button>
@@ -129,17 +111,17 @@ export function PortfolioSection() {
         </div>
       </div>
 
-      {/* Lightbox Modal for Selected Realisation */}
+      {/* Lightbox Modal */}
       {activeRealisation && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="realisation-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           onClick={() => setActiveRealisation(null)}
         >
           <div
-            className="vista-glass relative w-full max-w-3xl overflow-hidden rounded-2xl"
+            className="vista-glass relative w-full max-w-4xl overflow-hidden rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -161,33 +143,15 @@ export function PortfolioSection() {
             </div>
 
             <div className="p-6 sm:p-8">
-              <div className="text-xs font-medium text-[#FF47A3]">
-                {activeRealisation.sector} · {activeRealisation.location}
+              <div className="font-mono text-xs font-medium text-[#FF47A3]">
+                {activeRealisation.tag}
               </div>
               <h3
                 id="realisation-modal-title"
-                className="font-display mt-2 text-2xl font-bold text-white"
+                className="font-display mt-1.5 text-2xl font-bold text-white"
               >
                 {activeRealisation.brand}
               </h3>
-              <div className="mt-4 flex flex-wrap gap-6 border-t border-white/10 pt-4 text-sm text-slate-300">
-                <div>
-                  <span className="block text-xs text-slate-400">
-                    Format diffusé
-                  </span>
-                  <span className="font-mono font-medium text-white">
-                    {activeRealisation.format}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-xs text-slate-400">
-                    Portée mesurée
-                  </span>
-                  <span className="font-medium text-white">
-                    {activeRealisation.impact}
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

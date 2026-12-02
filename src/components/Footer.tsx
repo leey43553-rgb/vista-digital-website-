@@ -1,5 +1,12 @@
-import { Facebook, Instagram, Linkedin, Mail } from 'lucide-react';
+import {
+  ExternalLink,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+} from 'lucide-react';
 import { OFFICES, SITE_BRAND } from '../data/vistaData';
+import { BrandLogo } from './BrandLogo';
 
 const QUICK_LINKS = [
   { label: 'Accueil', href: '#accueil' },
@@ -18,14 +25,12 @@ export function Footer() {
           <div className="md:col-span-5">
             <a
               href="#accueil"
-              className="font-display inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-white"
+              className="inline-block transition-opacity hover:opacity-90"
+              aria-label="VISTA DIGITAL — Retour en haut"
             >
-              <span className="vista-gradient inline-flex h-7 w-7 items-center justify-center rounded-md text-xs font-extrabold text-white">
-                V
-              </span>
-              <span>{SITE_BRAND.name}</span>
+              <BrandLogo showSubtitle size="md" />
             </a>
-            <p className="mt-3 text-sm font-semibold text-[#FF47A3]">
+            <p className="mt-4 text-sm font-semibold text-[#FF47A3]">
               {SITE_BRAND.tagline}
             </p>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
@@ -88,6 +93,17 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={SITE_BRAND.catalogueUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#FF47A3] transition-colors hover:text-white"
+                >
+                  <span>Catalogue &amp; devis</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
             </ul>
           </div>
 

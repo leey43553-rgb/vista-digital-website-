@@ -1,0 +1,8 @@
+{
+  "name": "VISTA DIGITAL — Affichage Digital LED en Algérie",
+  "description": "Votre marque sur les plus grands écrans LED d'Algérie. Régie publicitaire exclusivement dédiée à l'affichage digital LED à Alger et partout en Algérie. Affichez autrement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
